@@ -28,8 +28,8 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
 
 ## How to reproduce
 ```bash
-git clone <this repository URL>
-cd <repository folder>
+git clone https://github.com/Supo-Amos/Novabank_customer_retention.git
+cd Novabank_customer_retention
 python -m pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute NovaBank_Retention.ipynb --output NovaBank_Retention_run.ipynb
 ```
