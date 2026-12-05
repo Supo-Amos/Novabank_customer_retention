@@ -1,0 +1,46 @@
+# NovaBank: Predictive Retention at Scale
+
+Analytics Methods and Frameworks project. A predictive framework that decides **which customers a bank should contact proactively with a retention offer**, balancing value, fairness and explainability.
+
+## The approach in brief
+- **Two models** for every customer, using only information available before contact:
+  - **Churn risk:** probability of leaving within 12 months. The dataset has no churn field, so the label is **synthetic**, generated from real customer fields with documented rules and random noise (notebook § 2.4).
+  - **Offer acceptance:** probability of accepting a retention offer, learned from **real** campaign outcomes.
+- **Decision rule:** rank customers by expected value, **EV = P(churn) × P(accept) × €100 − €15**, and contact the top of the list.
+- **Key finding so far:** at the average 11.3% acceptance rate, contacting even a certain churner loses money (−€3.73), so targeting must favour customers who are both at risk and likely to respond.
+
+## Results (test set, chosen models)
+| Target | Model | Precision in top 20% | Random | Lift |
+|---|---|---|---|---|
+| Churn (synthetic) | Logistic regression | 25.8% | 15.3% | 1.7× |
+| Acceptance (real) | Gradient-boosted trees, calibrated | 36.5% | 11.3% | 3.2× |
+
+## Notebook structure
+| Section | Content |
+|---|---|
+| Tools & environment | Language, IDE, AI copilot, library versions |
+| 1. Problem framing | Brief, analytics problem, KPIs, economics, policy |
+| 2. Data readiness | Profile, cleaning, synthetic churn label, data dictionary, train/test split |
+| 3. Models | Baseline vs. improved for both targets, diagnostics |
+| 4. Decision framework | *In progress:* cut-off, false positive / negative trade-off, scenarios, fairness, pilot, risks |
+| 5. Quality check | *In progress* |
+| Appendix | AI usage log |
+
+## How to reproduce
+```bash
+git clone <this repository URL>
+cd <repository folder>
+python -m pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute NovaBank_Retention.ipynb --output NovaBank_Retention_run.ipynb
+```
+Or open `NovaBank_Retention.ipynb` in Jupyter / VS Code and choose **Restart & Run All**. Python 3.12 was used. All random steps use fixed seeds, so results reproduce exactly.
+
+## Data
+UCI Bank Marketing dataset (`bank-additional/bank-additional-full.csv`, 41,188 rows, May 2008 – Nov 2010), licensed CC BY 4.0. Included here unchanged with its original documentation (`bank-additional-names.txt`).
+
+> S. Moro, P. Cortez and P. Rita. *A Data-Driven Approach to Predict the Success of Bank Telemarketing.* Decision Support Systems, 62:22–31, 2014. doi:10.1016/j.dss.2014.03.001
+
+NovaBank is a fictional company. The churn label is simulated, and its assumptions and limitations are documented in the notebook.
+
+## AI usage
+Developed with the help of **Claude (Anthropic) via Claude Code** in VS Code. Every AI contribution and every human decision is logged in the notebook's *Appendix: AI usage log*.

@@ -1,0 +1,14 @@
+# Publish only what is needed to reproduce the analysis: ignore everything, then allow listed files
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/NovaBank_Retention.ipynb
+!/bank-additional/
+
+# Within the data folder, keep only the file the notebook uses and its documentation
+/bank-additional/*
+!/bank-additional/bank-additional-full.csv
+!/bank-additional/bank-additional-names.txt
+
+.ipynb_checkpoints/
