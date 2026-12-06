@@ -1,5 +1,7 @@
 # NovaBank: Predictive Retention at Scale
 
+**Authors:** Tarek Kurdie, Matilda, Olasupo Ojo
+
 Analytics Methods and Frameworks project. A predictive framework that decides **which customers a bank should contact proactively with a retention offer**, balancing value, fairness and explainability.
 
 ## The approach in brief
