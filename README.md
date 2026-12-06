@@ -27,6 +27,11 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
 | 5. Quality check | *In progress* |
 | Appendix | AI usage log |
 
+## Run it in your browser
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Supo-Amos/Novabank_customer_retention/blob/main/NovaBank_Retention.ipynb)
+
+Click the badge, then **Runtime → Run all** (about 5–10 minutes). The notebook downloads the data from this repository automatically. Section 4.4b has an **assumptions playground**: sliders for customer value, contact cost, incentive, acceptance and capacity that update the decision instantly. Colab's library versions may differ slightly from those pinned here, so figures can vary marginally.
+
 ## How to reproduce
 ```bash
 git clone https://github.com/Supo-Amos/Novabank_customer_retention.git
