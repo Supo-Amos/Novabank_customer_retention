@@ -7,7 +7,8 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
   - **Churn risk:** probability of leaving within 12 months. The dataset has no churn field, so the label is **synthetic**, generated from real customer fields with documented rules and random noise (notebook § 2.4).
   - **Offer acceptance:** probability of accepting a retention offer, learned from **real** campaign outcomes.
 - **Decision rule:** rank customers by expected value, **EV = P(churn) × P(accept) × €100 − €15**, and contact the top of the list.
-- **Key finding so far:** at the average 11.3% acceptance rate, contacting even a certain churner loses money (−€3.73), so targeting must favour customers who are both at risk and likely to respond.
+- **Key finding:** only 1.2% of customers would both leave *and* accept an offer, so **€15 phone outreach cannot pay back** at any cut-off. Contacting pays back at **≈ €3 or less per contact** or a customer value of **≈ €400+**.
+- **Recommendation:** don't scale phone outreach; run a **3-month controlled pilot through a low-cost digital channel** for customers with positive expected value (≈ 7.5%, +€55 per 1,000 customers in the test data), with a no-contact control group to measure real retention. Finance to confirm customer value before any phone programme.
 
 ## Results (test set, chosen models)
 | Target | Model | Precision in top 20% | Random | Lift |
