@@ -24,7 +24,7 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
 | 2. Data readiness | Profile, cleaning, synthetic churn label, data dictionary, train/test split |
 | 3. Models | Baseline vs. improved for both targets, diagnostics |
 | 4. Decision framework | *In progress:* cut-off, false positive / negative trade-off, scenarios, fairness, pilot, risks |
-| 5. Quality check | *In progress* |
+| 5. Quality check | 22 automatic checks (leakage, split, calibration, determinism, robustness), brief and rubric checklist, notes on method |
 | Appendix | AI usage log |
 
 ## Run it in your browser
