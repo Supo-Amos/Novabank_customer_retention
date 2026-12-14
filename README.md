@@ -10,7 +10,8 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
   - **Offer acceptance:** probability of accepting a retention offer, learned from **real** campaign outcomes.
 - **Decision rule:** rank customers by expected value, **EV = P(churn) × P(accept) × €100 − €15**, and contact the top of the list.
 - **Key finding:** only 1.2% of customers would both leave *and* accept an offer, so **€15 phone outreach cannot pay back** at any cut-off. Contacting pays back at **≈ €3 or less per contact** or a customer value of **≈ €400+**.
-- **Recommendation:** don't scale phone outreach; run a **3-month controlled pilot through a low-cost digital channel** for customers with positive expected value (≈ 7.5%, +€55 per 1,000 customers in the test data), with a no-contact control group to measure real retention. Finance to confirm customer value before any phone programme.
+- **Recommendation:** don't scale phone outreach (a loss under every assumption tested). Run a **staged, low-cost digital trial**: Month 1 get ready (NovaBank supplies the churn definition, customer value, channel costs and consent rules; Compliance approves; trial size recalculated), Months 2–4 a randomized trial for customers with positive expected value (≈ 7.5%, +€55 per 1,000 in the test data, 90% range −€36 to +€151) with a no-contact control group, Month 5 decide using pre-agreed rules.
+- **Evidence boundary:** the data is a public term-deposit campaign dataset used as a stand-in; churn is simulated. Euro figures are estimates under stated assumptions, which the trial replaces with NovaBank's own results.
 
 ## Results (test set, chosen models)
 | Target | Model | Precision in top 20% | Random | Lift |
@@ -25,8 +26,9 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
 | 1. Problem framing | Brief, analytics problem, KPIs, economics, policy |
 | 2. Data readiness | Profile, cleaning, synthetic churn label, data dictionary, train/test split |
 | 3. Models | Baseline vs. improved for both targets, diagnostics |
-| 4. Decision framework | Cut-off and break-even, false positive / negative trade-off, 12 scenarios, interest-rate shock, test on later data, assumptions playground, explainability, fairness, decision rules, pilot plan, risks |
-| 5. Quality check | 22 automatic checks (leakage, split, calibration, determinism, robustness), brief and rubric checklist, notes on method |
+| 4. Decision framework | Cut-off and break-even, false positive / negative trade-off, 12 scenarios, interest-rate shock, test on later data, assumptions playground, explainability, fairness, decision rules, uncertainty and trial size, staged recommendation and pilot plan, confidence, risks |
+| 5. Quality check | 22 automatic checks (leakage, split, calibration, determinism, robustness), brief and rubric checklist, limitations |
+| 6. What NovaBank must provide | Data needed in Month 1 to turn the prototype into an operational model |
 | Appendix | AI usage log |
 
 ## Run it in your browser
