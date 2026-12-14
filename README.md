@@ -27,7 +27,7 @@ Analytics Methods and Frameworks project. A predictive framework that decides **
 | 2. Data readiness | Profile, cleaning, synthetic churn label, data dictionary, train/test split |
 | 3. Models | Baseline vs. improved for both targets, diagnostics |
 | 4. Decision framework | Cut-off and break-even, false positive / negative trade-off, 12 scenarios, interest-rate shock, test on later data, assumptions playground, explainability, fairness, decision rules, uncertainty and trial size, staged recommendation and pilot plan, confidence, risks |
-| 5. Quality check | 22 automatic checks (leakage, split, calibration, determinism, robustness), brief and rubric checklist, limitations |
+| 5. Quality check | 22 automatic checks (leakage, split, calibration, determinism, robustness), limitations |
 | 6. What NovaBank must provide | Data needed in Month 1 to turn the prototype into an operational model |
 | Appendix | AI usage log |
 
